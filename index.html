@@ -13,6 +13,13 @@
 </head>
 <body>
 
+<div class="splash" role="status">
+  <span class="splash-leaf" aria-hidden="true">🌿</span>
+  <img src="assets/logo.jpg" alt="" width="150" height="150">
+  <p class="splash-title">Welcome to<br>Dhriti SSKNDS Sadhana Kendra</p>
+  <p class="splash-sub" aria-hidden="true">🥥 🍋 🥒 🍃 🌼</p>
+</div>
+
 <header class="nav">
   <a href="#top" class="brand"><img src="assets/logo.jpg" alt="Dhriti logo" width="44" height="44"><span>Dhriti</span></a>
   <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
@@ -21,7 +28,9 @@
     <a href="#raw">Raw Food</a>
     <a href="#fast">72-Hour Fast</a>
     <a href="#refeed">Refeeding</a>
+    <a href="#dishes">Dishes</a>
     <a href="#probiotics">Probiotics</a>
+    <a href="#prebiotics">Prebiotics</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -90,6 +99,19 @@
     </div>
   </section>
 
+  <section id="dishes" class="wrap">
+    <h2>Vegetable and fruit dishes</h2>
+    <p class="sub">Simple uncooked recipes made without onion or garlic. Wash all produce well and eat it fresh.</p>
+    <div class="grid dishes">
+      <article class="dish"><span class="emoji" aria-hidden="true">🥒</span><h3>Kosambari</h3><p>Soaked moong dal, cucumber and carrot with fresh coconut, lemon, coriander and rock salt.</p></article>
+      <article class="dish"><span class="emoji" aria-hidden="true">🥬</span><h3>Cabbage and coconut salad</h3><p>Finely shredded cabbage and carrot with coconut, lemon and crushed cumin.</p></article>
+      <article class="dish"><span class="emoji" aria-hidden="true">🍅</span><h3>Cucumber-mint soup</h3><p>Cucumber, tomato, mint and ginger blended with a little water and served cool.</p></article>
+      <article class="dish"><span class="emoji" aria-hidden="true">🍈</span><h3>Papaya-pomegranate bowl</h3><p>Ripe papaya cubes topped with pomegranate and a squeeze of lime.</p></article>
+      <article class="dish"><span class="emoji" aria-hidden="true">🍉</span><h3>Watermelon-mint cooler</h3><p>Watermelon, mint and lemon blended without sugar or straining.</p></article>
+      <article class="dish"><span class="emoji" aria-hidden="true">🍌</span><h3>Banana-date coconut kheer</h3><p>Banana and soaked dates blended into coconut milk with cardamom.</p></article>
+    </div>
+  </section>
+
   <section id="probiotics" class="wrap">
     <p class="eyebrow">Naturopathy for the gut</p>
     <h2>Probiotics &amp; probiotic dishes</h2>
@@ -103,6 +125,17 @@
       <article class="dish"><span class="emoji">🥥</span><h3>Coconut kefir</h3><p>Tender coconut water cultured into a tangy, refreshing plant-based probiotic drink.</p></article>
     </div>
     <p class="fine">Choose fresh, home-prepared items. Shop-bought pickles made with vinegar are not probiotic. People with a weak immune system or digestive illness should check with their doctor first.</p>
+  </section>
+
+  <section id="prebiotics" class="wrap">
+    <h2>Prebiotics and prebiotic dishes</h2>
+    <p class="sub">Prebiotics are plant fibres that feed the beneficial bacteria in the gut. Probiotics add live cultures, and prebiotics help nourish them.</p>
+    <div class="grid dishes">
+      <article class="dish"><span class="emoji" aria-hidden="true">🍌</span><h3>Banana-curd bowl</h3><p>Slightly firm banana with homemade curd: prebiotic and probiotic together.</p></article>
+      <article class="dish"><span class="emoji" aria-hidden="true">🍎</span><h3>Apple-flax salad</h3><p>Grated apple with its skin, ground flaxseed and lemon.</p></article>
+      <article class="dish"><span class="emoji" aria-hidden="true">🥣</span><h3>Soaked oats with fruit</h3><p>Oats soaked overnight in curd, topped with banana and dates.</p></article>
+      <article class="dish"><span class="emoji" aria-hidden="true">🥕</span><h3>Carrot-jicama sticks</h3><p>Crisp carrot and jicama (yam bean) with a mint-curd dip.</p></article>
+    </div>
   </section>
 
   <section id="contact" class="band">
@@ -143,9 +176,16 @@
   <p class="small">Sainikpuri, Secunderabad – 500094, Telangana · <a href="tel:+919441277014">+91 94412 77014</a></p>
   <p class="small"><a href="https://www.instagram.com/mjvijay2110" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/vkmj2110" target="_blank" rel="noopener">Facebook</a></p>
   <p class="small">© <span id="yr">2026</span> Dhriti. All rights reserved.</p>
+  <div class="dev">
+    <p>Developed with <span aria-label="love">♥</span> by <strong>Upen Nathwani</strong></p>
+    <p>Software Consultancy &amp; Professional Services · <a href="https://iskconpranami.github.io/SoftwareConsultancy/" target="_blank" rel="noopener">Visit my website ↗</a></p>
+  </div>
 </footer>
 
 <script>
+  const splash = document.querySelector('.splash');
+  splash.addEventListener('click', () => splash.remove());
+  splash.addEventListener('animationend', e => { if (e.target === splash) splash.remove(); });
   document.getElementById('yr').textContent = new Date().getFullYear();
   const btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav nav');
   btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
