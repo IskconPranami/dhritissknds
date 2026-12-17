@@ -9,7 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+.splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;cursor:pointer;
+  background:url(assets/leaves.svg) 0 0/320px 320px,radial-gradient(circle at 50% 40%,#f7fbf2 0,#d9eac9 55%,#a9cc8c 100%);
+  animation:splash-out .8s ease 4s forwards}
+.splash img{border-radius:50%;background:#fff;box-shadow:0 12px 34px rgba(31,90,36,.3)}
+.splash-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.35;color:#1d3b47;margin:0}
+.splash-leaf{font-size:2.6rem}
+.splash-sub{font-size:1.6rem;margin:0}
+@keyframes splash-out{to{opacity:0;visibility:hidden}}
+  </style>
 </head>
 <body>
 
@@ -177,7 +187,7 @@
   <p class="small"><a href="https://www.instagram.com/mjvijay2110" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/vkmj2110" target="_blank" rel="noopener">Facebook</a></p>
   <p class="small">© <span id="yr">2026</span> Dhriti. All rights reserved.</p>
   <div class="dev">
-    <p>Developed with <span aria-label="love">♥</span> by <strong>Upen Nathwani</strong></p>
+    <p>Developed <span aria-label="love">♥</span> by <strong>Upen Nathwani</strong></p>
     <p>Software Consultancy &amp; Professional Services · <a href="https://iskconpranami.github.io/SoftwareConsultancy/" target="_blank" rel="noopener">Visit my website ↗</a></p>
   </div>
 </footer>
