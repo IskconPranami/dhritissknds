@@ -9,25 +9,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
-  <style>
-.splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;cursor:pointer;
-  background:url(assets/leaves.svg) 0 0/320px 320px,radial-gradient(circle at 50% 40%,#f7fbf2 0,#d9eac9 55%,#a9cc8c 100%);
-  animation:splash-out .8s ease 4s forwards}
-.splash img{border-radius:50%;background:#fff;box-shadow:0 12px 34px rgba(31,90,36,.3)}
-.splash-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.35;color:#1d3b47;margin:0}
-.splash-leaf{font-size:2.6rem}
-.splash-sub{font-size:1.6rem;margin:0}
-@keyframes splash-out{to{opacity:0;visibility:hidden}}
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
+<script>document.documentElement.classList.add('has-splash');</script>
 <body>
 
-<div class="splash" role="status">
-  <span class="splash-leaf" aria-hidden="true">🌿</span>
-  <img src="assets/logo.jpg" alt="" width="150" height="150">
-  <p class="splash-title">Welcome to<br>Dhriti SSKNDS Sadhana Kendra</p>
-  <p class="splash-sub" aria-hidden="true">🥥 🍋 🥒 🍃 🌼</p>
+<div id="splash" role="dialog" aria-label="Welcome">
+  <div class="dish-ring" aria-hidden="true">
+    <span style="left:6%;top:14%;--d:0s">🥛</span>
+    <span style="left:80%;top:10%;--d:.5s">🥕</span>
+    <span style="left:14%;top:70%;--d:1s">🥥</span>
+    <span style="left:76%;top:72%;--d:1.5s">🍚</span>
+    <span style="left:44%;top:6%;--d:.8s">🌿</span>
+    <span style="left:46%;top:88%;--d:1.2s">🥬</span>
+    <span style="left:2%;top:42%;--d:.3s">🍋</span>
+    <span style="left:88%;top:42%;--d:1.8s">🥤</span>
+  </div>
+  <div class="splash-inner">
+    <img src="assets/logo.jpg" alt="Dhriti logo" class="splash-logo">
+    <p class="welcome">Welcome to</p>
+    <h1 class="splash-title">Dhriti SSKNDS<br>Sadhana Kendra</h1>
+    <p class="splash-sub">Detox &amp; Wellness Centre · Naturopathy · Raw Food · Probiotics</p>
+    <button type="button" id="enter" class="btn">Enter</button>
+  </div>
 </div>
 
 <header class="nav">
@@ -38,9 +42,9 @@
     <a href="#raw">Raw Food</a>
     <a href="#fast">72-Hour Fast</a>
     <a href="#refeed">Refeeding</a>
-    <a href="#dishes">Dishes</a>
     <a href="#probiotics">Probiotics</a>
-    <a href="#prebiotics">Prebiotics</a>
+    <a href="#gallery" id="nav-gallery" hidden>Gallery</a>
+    <a href="#enquiry">Enquiry</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -109,19 +113,6 @@
     </div>
   </section>
 
-  <section id="dishes" class="wrap">
-    <h2>Vegetable and fruit dishes</h2>
-    <p class="sub">Simple uncooked recipes made without onion or garlic. Wash all produce well and eat it fresh.</p>
-    <div class="grid dishes">
-      <article class="dish"><span class="emoji" aria-hidden="true">🥒</span><h3>Kosambari</h3><p>Soaked moong dal, cucumber and carrot with fresh coconut, lemon, coriander and rock salt.</p></article>
-      <article class="dish"><span class="emoji" aria-hidden="true">🥬</span><h3>Cabbage and coconut salad</h3><p>Finely shredded cabbage and carrot with coconut, lemon and crushed cumin.</p></article>
-      <article class="dish"><span class="emoji" aria-hidden="true">🍅</span><h3>Cucumber-mint soup</h3><p>Cucumber, tomato, mint and ginger blended with a little water and served cool.</p></article>
-      <article class="dish"><span class="emoji" aria-hidden="true">🍈</span><h3>Papaya-pomegranate bowl</h3><p>Ripe papaya cubes topped with pomegranate and a squeeze of lime.</p></article>
-      <article class="dish"><span class="emoji" aria-hidden="true">🍉</span><h3>Watermelon-mint cooler</h3><p>Watermelon, mint and lemon blended without sugar or straining.</p></article>
-      <article class="dish"><span class="emoji" aria-hidden="true">🍌</span><h3>Banana-date coconut kheer</h3><p>Banana and soaked dates blended into coconut milk with cardamom.</p></article>
-    </div>
-  </section>
-
   <section id="probiotics" class="wrap">
     <p class="eyebrow">Naturopathy for the gut</p>
     <h2>Probiotics &amp; probiotic dishes</h2>
@@ -137,14 +128,103 @@
     <p class="fine">Choose fresh, home-prepared items. Shop-bought pickles made with vinegar are not probiotic. People with a weak immune system or digestive illness should check with their doctor first.</p>
   </section>
 
-  <section id="prebiotics" class="wrap">
-    <h2>Prebiotics and prebiotic dishes</h2>
-    <p class="sub">Prebiotics are plant fibres that feed the beneficial bacteria in the gut. Probiotics add live cultures, and prebiotics help nourish them.</p>
-    <div class="grid dishes">
-      <article class="dish"><span class="emoji" aria-hidden="true">🍌</span><h3>Banana-curd bowl</h3><p>Slightly firm banana with homemade curd: prebiotic and probiotic together.</p></article>
-      <article class="dish"><span class="emoji" aria-hidden="true">🍎</span><h3>Apple-flax salad</h3><p>Grated apple with its skin, ground flaxseed and lemon.</p></article>
-      <article class="dish"><span class="emoji" aria-hidden="true">🥣</span><h3>Soaked oats with fruit</h3><p>Oats soaked overnight in curd, topped with banana and dates.</p></article>
-      <article class="dish"><span class="emoji" aria-hidden="true">🥕</span><h3>Carrot-jicama sticks</h3><p>Crisp carrot and jicama (yam bean) with a mint-curd dip.</p></article>
+  <section id="people" class="band" hidden>
+    <div class="wrap center">
+      <p class="eyebrow">New Diet System (NDS)</p>
+      <h2>Prominent NDS personalities</h2>
+      <p class="sub">The pioneers and guides who inspire and support the New Diet System and the work of Dhriti SSKNDS.</p>
+      <div class="people" id="people-grid"></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="wrap center" hidden>
+    <p class="eyebrow">A glimpse of Dhriti</p>
+    <h2>Gallery</h2>
+    <p class="sub">Moments from our centre, programmes and events.</p>
+    <div class="gallery" id="gallery-grid"></div>
+  </section>
+
+  <section id="enquiry" class="band">
+    <div class="wrap narrow">
+      <p class="eyebrow center">Begin your journey</p>
+      <h2 class="center">Patient enquiry form</h2>
+      <p class="sub center">Please share a few details so we can understand your needs before we speak. Fields marked * are required.</p>
+      <form id="patient-form" class="form" novalidate>
+        <fieldset>
+          <legend>Personal details</legend>
+          <div class="row">
+            <label>Full name *<input name="name" required autocomplete="name"></label>
+            <label>Age *<input name="age" type="number" min="1" max="120" required></label>
+          </div>
+          <div class="row">
+            <label>Gender
+              <select name="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select>
+            </label>
+            <label>Mobile / WhatsApp *<input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+          </div>
+          <div class="row">
+            <label>Email<input name="email" type="email" autocomplete="email"></label>
+            <label>City &amp; State<input name="city" autocomplete="address-level2"></label>
+          </div>
+          <div class="row">
+            <label>Height (cm)<input name="height" type="number" min="30" max="250"></label>
+            <label>Weight (kg)<input name="weight" type="number" min="2" max="300"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Health details</legend>
+          <label>Main health concern(s) *<textarea name="concern" rows="3" required placeholder="What would you like help with?"></textarea></label>
+          <label>Since when?<input name="duration" placeholder="e.g. 2 years"></label>
+          <label>Known medical conditions / diagnosis<textarea name="conditions" rows="2" placeholder="e.g. diabetes, thyroid, BP, or none"></textarea></label>
+          <label>Current medicines<textarea name="medicines" rows="2" placeholder="Name and dose, or none"></textarea></label>
+          <label>Allergies / food intolerances<input name="allergies"></label>
+          <div class="row">
+            <label>Diet type
+              <select name="diet"><option value="">Select</option><option>Vegetarian</option><option>Vegan</option><option>Eggetarian</option><option>Non-vegetarian</option></select>
+            </label>
+            <label>Fasting experience
+              <select name="fasting"><option value="">Select</option><option>None</option><option>Short fasts (up to 24 hours)</option><option>Long fasts (24 hours or more)</option></select>
+            </label>
+          </div>
+          <label class="check"><input type="checkbox" name="special" value="Yes"> I am pregnant / breastfeeding, or the patient is a child or elderly</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>What are you looking for?</legend>
+          <div class="row">
+            <label>Programme of interest
+              <select name="program"><option>General consultation</option><option>Raw food diet plan</option><option>72-hour supervised fast</option><option>Probiotic &amp; gut health</option><option>Not sure, need guidance</option></select>
+            </label>
+            <label>Preferred mode
+              <select name="mode"><option>Visit in person</option><option>Phone / video call</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Preferred date<input name="date" type="date"></label>
+            <label>Emergency contact (name &amp; phone)<input name="emergency"></label>
+          </div>
+          <label>Anything else we should know?<textarea name="message" rows="2"></textarea></label>
+        </fieldset>
+
+        <label class="check consent"><input type="checkbox" name="consent" required> I confirm the details above are correct and I agree to share them with Dhriti SSKNDS Sadhana Kendra for this enquiry. *</label>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button class="btn wa" type="submit">Send enquiry on WhatsApp</button>
+        <p class="fine">This opens WhatsApp with your details already typed. Press <strong>Send</strong> there to reach us. Nothing is stored on this website.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="payment" class="wrap narrow center" hidden>
+    <p class="eyebrow">If required</p>
+    <h2>Payment</h2>
+    <p class="sub">Please pay only after confirming the amount with the centre.</p>
+    <div class="pay-card">
+      <img id="pay-qr" alt="Payment QR code" hidden>
+      <p class="pay-scan" id="pay-scan" hidden>Scan with any UPI app (PhonePe, Google Pay, Paytm, BHIM)</p>
+      <p class="pay-payee" id="pay-payee" hidden></p>
+      <div class="pay-upi" id="pay-upi" hidden><code id="pay-upi-id"></code><button type="button" class="copy" id="pay-copy">Copy</button></div>
+      <p class="fine">After paying, please send the screenshot on <a href="https://wa.me/919160975384" target="_blank" rel="noopener">WhatsApp</a>.</p>
     </div>
   </section>
 
@@ -186,16 +266,23 @@
   <p class="small">Sainikpuri, Secunderabad – 500094, Telangana · <a href="tel:+919441277014">+91 94412 77014</a></p>
   <p class="small"><a href="https://www.instagram.com/mjvijay2110" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/vkmj2110" target="_blank" rel="noopener">Facebook</a></p>
   <p class="small">© <span id="yr">2026</span> Dhriti. All rights reserved.</p>
-  <div class="dev">
-    <p>Developed <span aria-label="love">♥</span> by <strong>Upen Nathwani</strong></p>
-    <p>Software Consultancy &amp; Professional Services · <a href="https://iskconpranami.github.io/SoftwareConsultancy/" target="_blank" rel="noopener">Visit my website ↗</a></p>
-  </div>
 </footer>
 
+<script src="data/content.js"></script>
+<script src="app.js"></script>
 <script>
-  const splash = document.querySelector('.splash');
-  splash.addEventListener('click', () => splash.remove());
-  splash.addEventListener('animationend', e => { if (e.target === splash) splash.remove(); });
+  (function(){
+    const s = document.getElementById('splash'); let done = false;
+    function close(){
+      if (done) return; done = true;
+      s.classList.add('hide');
+      document.documentElement.classList.remove('has-splash');
+      setTimeout(() => s.remove(), 900);
+    }
+    document.getElementById('enter').addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') close(); });
+    setTimeout(close, 5000);
+  })();
   document.getElementById('yr').textContent = new Date().getFullYear();
   const btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav nav');
   btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
