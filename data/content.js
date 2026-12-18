@@ -9,7 +9,7 @@ window.DHRITI = {
 
   // OPTIONAL: free key from web3forms.com to also receive each enquiry by email.
   // Leave empty to use WhatsApp only.
-  emailKey: "",
+  emailKey: "691ffbbe-e6da-4db1-8646-ce9f61b7da0a",
 
   // Prominent personalities. Put photos in assets/people/
   // Example:
