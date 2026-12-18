@@ -10,26 +10,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-</head>
 <script>document.documentElement.classList.add('has-splash');</script>
+</head>
 <body>
 
 <div id="splash" role="dialog" aria-label="Welcome">
-  <div class="dish-ring" aria-hidden="true">
-    <span style="left:6%;top:14%;--d:0s">🥛</span>
-    <span style="left:80%;top:10%;--d:.5s">🥕</span>
-    <span style="left:14%;top:70%;--d:1s">🥥</span>
-    <span style="left:76%;top:72%;--d:1.5s">🍚</span>
-    <span style="left:44%;top:6%;--d:.8s">🌿</span>
-    <span style="left:46%;top:88%;--d:1.2s">🥬</span>
-    <span style="left:2%;top:42%;--d:.3s">🍋</span>
-    <span style="left:88%;top:42%;--d:1.8s">🥤</span>
-  </div>
+  <div class="slides" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></div>
   <div class="splash-inner">
     <img src="assets/logo.jpg" alt="Dhriti logo" class="splash-logo">
     <p class="welcome">Welcome to</p>
     <h1 class="splash-title">Dhriti SSKNDS<br>Sadhana Kendra</h1>
     <p class="splash-sub">Detox &amp; Wellness Centre · Naturopathy · Raw Food · Probiotics</p>
+    <div class="dish-strip" aria-hidden="true">
+      <img src="assets/img/bowl-green.jpg" alt=""><img src="assets/img/bowl-board.jpg" alt=""><img src="assets/img/bowl-black.jpg" alt=""><img src="assets/img/nuts-bowl.jpg" alt="">
+    </div>
     <button type="button" id="enter" class="btn">Enter</button>
   </div>
 </div>
@@ -50,21 +44,16 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="floaters" aria-hidden="true">
-      <span style="left:4%;top:12%;--d:0s">🌿</span>
-      <span style="left:46%;top:6%;--d:1.2s">🥛</span>
-      <span style="left:84%;top:14%;--d:.6s">🥥</span>
-      <span style="left:8%;top:78%;--d:1.8s">🥒</span>
-      <span style="left:50%;top:88%;--d:.3s">🍚</span>
-      <span style="left:84%;top:76%;--d:2.1s">🫙</span>
-    </div>
-    <img src="assets/logo.jpg" alt="Dhriti Detox and Wellness Centre logo" class="hero-logo">
-    <div class="hero-text">
-      <p class="eyebrow">Detox &amp; Wellness Centre</p>
-      <h1>Let the body heal <em>itself.</em></h1>
-      <p class="lead">Nourish with raw, living foods. Rest the digestive system with mindful fasting. Return the body to its natural balance.</p>
-      <a class="btn" href="#philosophy">Explore our approach</a>
+  <section class="hero-bg">
+    <div class="hero">
+      <img src="assets/logo.jpg" alt="Dhriti Detox and Wellness Centre logo" class="hero-logo">
+      <div class="hero-text">
+        <p class="eyebrow">Naturopathy · Detox &amp; Wellness Centre</p>
+        <h1>Let the body heal <em>itself.</em></h1>
+        <p class="lead">Nourish with raw, living foods. Rest the digestive system with mindful fasting. Return the body to its natural balance.</p>
+        <a class="btn light" href="#philosophy">Explore our approach</a>
+        <a class="btn ghost" href="#enquiry">Book an enquiry</a>
+      </div>
     </div>
   </section>
 
@@ -73,6 +62,19 @@
       <p class="eyebrow">Our philosophy</p>
       <h2>Langhanam Param Aushadam</h2>
       <p>The ancient principle that <strong>fasting is the supreme medicine</strong>. When the digestive system is unburdened by heavy, processed, or overly cooked meals, the body's innate healing intelligence takes over. At Dhriti we combine two practices: a nutrient-dense raw diet and periods of fasting, to cleanse, rejuvenate and restore.</p>
+    </div>
+  </section>
+
+  <section id="elements" class="wrap center">
+    <p class="eyebrow">Nature cure</p>
+    <h2>Rooted in the five elements</h2>
+    <p class="sub">Naturopathy sees health as harmony with nature and the five great elements, the <em>Pancha Mahabhuta</em>.</p>
+    <div class="elements">
+      <div><span>🌍</span><h3>Prithvi</h3><p>Earth<br>Natural, grounded food</p></div>
+      <div><span>💧</span><h3>Jal</h3><p>Water<br>Hydration &amp; cleansing</p></div>
+      <div><span>🔥</span><h3>Agni</h3><p>Fire<br>Sunlight &amp; digestion</p></div>
+      <div><span>🌬️</span><h3>Vayu</h3><p>Air<br>Fresh air &amp; breath</p></div>
+      <div><span>✨</span><h3>Akasha</h3><p>Space<br>Fasting &amp; rest</p></div>
     </div>
   </section>
 
@@ -86,6 +88,14 @@
       <article class="card"><span class="ico">🫐</span><h3>High antioxidant levels</h3><p>Raw fruits, leafy greens and nuts are rich in antioxidants and phytonutrients that neutralise free radicals and reduce oxidative stress and systemic inflammation.</p></article>
       <article class="card"><span class="ico">🥦</span><h3>Gut health &amp; detoxification</h3><p>Natural fibre in raw vegetables, seeds and soaked lentils feeds beneficial gut bacteria and ensures efficient elimination of waste.</p></article>
       <article class="card"><span class="ico">⚖️</span><h3>Alkalising the system</h3><p>A raw, plant-based diet helps balance the body's pH, creating an environment better equipped to resist pathogens and inflammation.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap trio-wrap">
+    <div class="trio">
+      <figure><img src="assets/img/bowl-board.jpg" alt="Raw green bowl with avocado, broccoli and peas" loading="lazy"></figure>
+      <figure><img src="assets/img/nuts-bowl.jpg" alt="Raw nuts and dry fruits in a wooden bowl" loading="lazy"></figure>
+      <figure><img src="assets/img/bowl-black.jpg" alt="Fresh spinach, cucumber and broccoli salad" loading="lazy"></figure>
     </div>
   </section>
 
@@ -110,6 +120,13 @@
     <p>After 72 hours the gastrointestinal tract is highly sensitive. The healing is completed by <strong>how the fast is broken</strong>: a slow, structured refeeding phase with easily digestible, hydrating, raw plant foods to safely wake up the digestive enzymes.</p>
     <div class="note">
       <strong>Please note:</strong> Extended fasting is not suitable for everyone, including people with diabetes, those on medication, pregnant or breastfeeding women, children, and anyone underweight or with a medical condition. Consult a qualified healthcare professional before attempting a prolonged fast. This website is for general information and is not medical advice.
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <div>
+      <p class="qlatin">Vis Medicatrix Naturae</p>
+      <p class="qeng">The healing power of nature</p>
     </div>
   </section>
 
@@ -210,7 +227,7 @@
         <label class="check consent"><input type="checkbox" name="consent" required> I confirm the details above are correct and I agree to share them with Dhriti SSKNDS Sadhana Kendra for this enquiry. *</label>
         <p class="form-error" id="form-error" role="alert" hidden></p>
         <button class="btn wa" type="submit">Send enquiry on WhatsApp</button>
-        <p class="fine">This opens WhatsApp with your details already typed. Press <strong>Send</strong> there to reach us. Nothing is stored on this website.</p>
+        <p class="fine">This opens WhatsApp with your details already typed. Press <strong>Send</strong> there to reach us. Your details go only to the centre.</p>
       </form>
     </div>
   </section>
@@ -221,7 +238,7 @@
     <p class="sub">Please pay only after confirming the amount with the centre.</p>
     <div class="pay-card">
       <img id="pay-qr" alt="Payment QR code" hidden>
-      <p class="pay-scan" id="pay-scan" hidden>Scan with any UPI app (PhonePe, Google Pay, Paytm, BHIM)</p>
+      
       <p class="pay-payee" id="pay-payee" hidden></p>
       <div class="pay-upi" id="pay-upi" hidden><code id="pay-upi-id"></code><button type="button" class="copy" id="pay-copy">Copy</button></div>
       <p class="fine">After paying, please send the screenshot on <a href="https://wa.me/919160975384" target="_blank" rel="noopener">WhatsApp</a>.</p>
@@ -242,7 +259,6 @@
         </address>
         <div class="actions">
           <a class="btn wa" href="https://wa.me/919160975384" target="_blank" rel="noopener">WhatsApp +91 91609 75384</a>
-          <a class="btn alt" href="tel:+919441277014">Call +91 94412 77014</a>
         </div>
         <div class="social">
           <a href="https://www.instagram.com/mjvijay2110" target="_blank" rel="noopener" aria-label="Instagram profile">
@@ -263,7 +279,7 @@
 <footer>
   <img src="assets/logo.jpg" alt="" width="64" height="64">
   <p><strong>Dhriti Detox &amp; Wellness Centre</strong></p>
-  <p class="small">Sainikpuri, Secunderabad – 500094, Telangana · <a href="tel:+919441277014">+91 94412 77014</a></p>
+  <p class="small">Sainikpuri, Secunderabad – 500094, Telangana</p>
   <p class="small"><a href="https://www.instagram.com/mjvijay2110" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/vkmj2110" target="_blank" rel="noopener">Facebook</a></p>
   <p class="small">© <span id="yr">2026</span> Dhriti. All rights reserved.</p>
 </footer>
@@ -281,7 +297,7 @@
     }
     document.getElementById('enter').addEventListener('click', close);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') close(); });
-    setTimeout(close, 5000);
+    setTimeout(close, 6500);
   })();
   document.getElementById('yr').textContent = new Date().getFullYear();
   const btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav nav');

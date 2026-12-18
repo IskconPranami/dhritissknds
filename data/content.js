@@ -7,6 +7,10 @@ window.DHRITI = {
   // WhatsApp number (country code + number, no + or spaces). Enquiry form sends here.
   whatsapp: "919160975384",
 
+  // OPTIONAL: free key from web3forms.com to also receive each enquiry by email.
+  // Leave empty to use WhatsApp only.
+  emailKey: "",
+
   // Prominent personalities. Put photos in assets/people/
   // Example:
   //   { photo: "assets/people/dr-sharma.jpg", name: "Dr. A. Sharma", role: "Naturopath" },
@@ -23,7 +27,7 @@ window.DHRITI = {
   // The payment section is hidden automatically until a QR image or UPI ID is present.
   payment: {
     qr: "assets/payment-qr.png",
-    upiId: "",        // e.g. "name@bank"
-    payeeName: ""     // e.g. "Dhriti SSKNDS Sadhana Kendra"
+    upiId: "mjvijay2110@oksbi",
+    payeeName: "Vijay Kumar Jaiswal"
   }
 };

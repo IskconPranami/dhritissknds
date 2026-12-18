@@ -61,7 +61,7 @@
   if (pay.payeeName && (pay.upiId || pay.qr)) { $('pay-payee').hidden = false; $('pay-payee').textContent = pay.payeeName; }
   if (pay.qr) {
     const t = new Image();
-    t.onload = () => { showPayment(); $('pay-qr').src = pay.qr; $('pay-qr').hidden = false; $('pay-scan').hidden = false; if (pay.payeeName) { $('pay-payee').hidden = false; $('pay-payee').textContent = pay.payeeName; } };
+    t.onload = () => { showPayment(); $('pay-qr').src = pay.qr; $('pay-qr').hidden = false; if (pay.payeeName) { $('pay-payee').hidden = false; $('pay-payee').textContent = pay.payeeName; } };
     t.src = pay.qr;
   }
 
@@ -91,6 +91,11 @@
       ['Programme', g('program')], ['Mode', g('mode')], ['Preferred date', g('date')], ['Emergency contact', g('emergency')], ['Notes', g('message')]
     ].map(x => Array.isArray(x) ? (x[1] ? `${x[0]}: ${x[1]}` : null) : x).filter(x => x !== null).join('\n');
     const url = 'https://wa.me/' + (C.whatsapp || '919160975384') + '?text=' + encodeURIComponent(lines);
+    if (C.emailKey) {
+      const body = new FormData(); body.append('access_key', C.emailKey);
+      body.append('subject', 'New patient enquiry: ' + g('name')); body.append('from_name', 'Dhriti website'); body.append('message', lines);
+      fetch('https://api.web3forms.com/submit', { method: 'POST', body }).catch(() => {});
+    }
     window.open(url, '_blank', 'noopener');
   });
 })();
