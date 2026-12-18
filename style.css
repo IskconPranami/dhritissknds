@@ -240,3 +240,23 @@ h2::after{content:"";display:block;width:120px;height:20px;margin:10px 0 4px;bac
   .trio figure:nth-child(2){margin:0}
   .center h2::after{margin-inline:auto}
 }
+
+/* Juice glass decorations */
+.deco{position:absolute;pointer-events:none;user-select:none;z-index:0}
+.hero-bg,#probiotics,#enquiry,#contact{position:relative;overflow:clip}
+.hero-bg .hero,#probiotics>*:not(.deco),#enquiry .wrap,#contact .wrap{position:relative;z-index:1}
+.juice{height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.j1{width:92px;left:3%;bottom:7%;transform:rotate(-8deg);animation:bob 6s ease-in-out infinite}
+.j2{width:70px;right:4%;bottom:10%;transform:rotate(10deg);animation:bob 7s ease-in-out infinite .8s}
+.jp{width:210px;right:-30px;top:20px;opacity:.16;transform:rotate(14deg);filter:none}
+.je{width:150px;left:-24px;top:60px;opacity:.14;transform:rotate(-12deg);filter:none}
+.jc{width:150px;right:-20px;bottom:40px;opacity:.15;transform:rotate(12deg);filter:none}
+.sj1{width:110px;left:5%;bottom:6%;transform:rotate(-8deg);animation:bob 5s ease-in-out infinite;z-index:1}
+.sj2{width:80px;right:6%;bottom:9%;transform:rotate(10deg);animation:bob 6s ease-in-out infinite .6s;z-index:1}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.subhead{font:500 1.5rem 'Playfair Display',Georgia,serif;color:var(--earth);margin:34px 0 14px}
+.dish.pre{background:linear-gradient(160deg,#fff,#eef4dc)}
+@media(max-width:760px){.j1{width:56px;left:3%;bottom:2%}.j2{display:none}.jp{width:120px;right:-24px}.sj1{width:70px}.sj2{width:54px}}
+@media(max-height:560px){.sj1,.sj2{display:none}}
+@media(prefers-reduced-motion:reduce){.deco{animation:none}}
+.dev a{color:var(--earth);font-weight:600;text-decoration:underline}

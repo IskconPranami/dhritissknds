@@ -35,3 +35,4 @@ Tip: resize photos to about 1200 px wide before uploading so the site loads fast
 
 ## Enquiry form
 The patient form opens WhatsApp with the details typed in (number set in `data/content.js`). Nothing is stored on the website.
+
