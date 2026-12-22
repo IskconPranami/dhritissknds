@@ -260,3 +260,20 @@ h2::after{content:"";display:block;width:120px;height:20px;margin:10px 0 4px;bac
 @media(max-height:560px){.sj1,.sj2{display:none}}
 @media(prefers-reduced-motion:reduce){.deco{animation:none}}
 .dev a{color:var(--earth);font-weight:600;text-decoration:underline}
+
+/* Splash people + longer cycle */
+.slides i{animation-duration:8s}
+.slides i:nth-child(2){animation-delay:2s}.slides i:nth-child(3){animation-delay:4s}.slides i:nth-child(4){animation-delay:6s}
+.people-row{display:flex;gap:14px;justify-content:center;margin:0 0 16px}
+.people-row img{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:4px solid #f3deaa;box-shadow:0 10px 22px rgba(0,0,0,.45);opacity:0;animation:pop .7s ease forwards;animation-delay:calc(.6s + var(--i)*.45s)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.85)}to{opacity:1;transform:none}}
+.dish-strip{margin-bottom:18px}
+.dish-strip img{width:44px;height:44px;border-width:2px}
+@media(max-width:560px){.people-row{gap:8px}.people-row img{width:72px;height:72px;border-width:3px}.splash-logo{width:min(34vw,130px)}}
+@media(max-height:560px){.people-row img{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){.people-row img{animation:none;opacity:1}}
+
+/* Shop */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px}
+.chips span{background:#fff;border:1px solid #e6dfc6;color:var(--green);padding:7px 16px;border-radius:999px;font-size:.85rem;font-weight:500}
+.shop-btn{font-size:1.05rem;padding:16px 36px}

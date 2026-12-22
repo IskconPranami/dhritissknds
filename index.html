@@ -23,6 +23,9 @@
     <p class="welcome">Welcome to</p>
     <h1 class="splash-title">Dhriti SSKNDS<br>Sadhana Kendra</h1>
     <p class="splash-sub">Detox &amp; Wellness Centre · Naturopathy · Raw Food · Probiotics &amp; Prebiotics</p>
+    <div class="people-row" aria-hidden="true">
+      <img src="assets/people/p1.jpg" alt="" style="--i:0"><img src="assets/people/p2.jpg" alt="" style="--i:1"><img src="assets/people/p3.jpg" alt="" style="--i:2"><img src="assets/people/p4.jpg" alt="" style="--i:3">
+    </div>
     <div class="dish-strip" aria-hidden="true">
       <img src="assets/img/bowl-green.jpg" alt=""><img src="assets/img/bowl-board.jpg" alt=""><img src="assets/img/bowl-black.jpg" alt=""><img src="assets/img/nuts-bowl.jpg" alt="">
     </div>
@@ -41,6 +44,7 @@
     <a href="#probiotics">Gut Health</a>
     <a href="#gallery" id="nav-gallery" hidden>Gallery</a>
     <a href="#enquiry">Enquiry</a>
+    <a href="#shop">Shop</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -251,6 +255,17 @@
     </div>
   </section>
 
+  <section id="shop" class="wrap narrow center">
+    <p class="eyebrow">New Diet System (NDS)</p>
+    <h2>Purchase SSKNDS Products</h2>
+    <p class="sub">Natural wellness products from the official SSKNDS shop, including green juice, moringa and wheatgrass powders, cleansing and detox items, capsules, wellness kits and books.</p>
+    <div class="chips">
+      <span>Powders &amp; Masala</span><span>Cleansing &amp; Detox</span><span>Capsules &amp; Vati</span><span>Wellness Kits</span><span>Books</span><span>Seeds &amp; Grocery</span>
+    </div>
+    <a class="btn shop-btn" href="https://www.ssknds.com/" target="_blank" rel="noopener">Visit the SSKNDS shop →</a>
+    <p class="fine">This opens the official SSKNDS website (www.ssknds.com). Orders and payment are completed there.</p>
+  </section>
+
   <section id="payment" class="wrap narrow center" hidden>
     <p class="eyebrow">If required</p>
     <h2>Payment</h2>
@@ -318,7 +333,7 @@
     }
     document.getElementById('enter').addEventListener('click', close);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') close(); });
-    setTimeout(close, 6500);
+    setTimeout(close, 10500);
   })();
   document.getElementById('yr').textContent = new Date().getFullYear();
   const btn = document.querySelector('.menu-btn'), nav = document.querySelector('.nav nav');
